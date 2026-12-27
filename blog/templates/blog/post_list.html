@@ -1,64 +1,49 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Dhifa</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
 
-        .container {
-            max-width: 800px;
-            margin: auto;
-        }
 
-        h1 {
-            color: #333;
-            text-align: center;
-        }
+{% extends 'blog/base.html' %}
 
-        .post {
-            background: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-        }
-
-        .post h2 {
-            color: #2563eb;
-        }
-
-        .date {
-            color: gray;
-            font-size: 13px;
-        }
-    </style>
-</head>
-<body>
-
+{% block content %}
     <div class="container">
-        <h1>Blog Dhifa</h1>
-        <p>Selamat datang di halaman blog saya!</p>
+
+        <section class="welcome">
+            <h1>Selamat Datang di Blog Dhifa!</h1>
+            <p>
+                Tempat berbagi informasi, pengalaman, dan pengetahuan
+                seputar teknologi dan pemrograman.
+            </p>
+        </section>
+
+        <h2 style="color: #6545b5; margin-bottom: 20px;">
+            Artikel Terbaru
+        </h2>
 
         {% for post in posts %}
-            <div class="post">
+            <article class="post-card">
                 <h2>{{ post.title }}</h2>
-                <p class="date">
-                    Dipublikasikan: {{ post.published_date }}
+
+                <p class="post-meta">
+                    Penulis: {{ post.author }} |
+                    {{ post.published_date }}
                 </p>
-                <p>{{ post.text|linebreaks }}</p>
-                <p>Penulis: {{ post.author }}</p>
-            </div>
+
+                <div class="post-text">
+                    {{ post.text|linebreaksbr }}
+                </div>
+
+                <p class="post-meta">
+                    Jumlah komentar: {{ post.comments.count }}
+                </p>
+
+                <a class="btn"
+                   href="{% url 'post_detail' pk=post.pk %}">
+                    Baca Selengkapnya
+                </a>
+            </article>
         {% empty %}
-            <p>Belum ada artikel yang dipublikasikan.</p>
+            <div class="post-card">
+                <p>Belum ada postingan yang tersedia.</p>
+            </div>
         {% endfor %}
 
     </div>
-
-</body>
-</html>
+{% endblock %}
