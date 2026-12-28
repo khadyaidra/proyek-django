@@ -1,0 +1,16 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    {% if form.instance.pk %}
+    <h1>Edit Postingan</h1>
+{% else %}
+    <h1>Postingan Baru</h1>
+{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Simpan</button>
+    </form>
+{% endblock %}

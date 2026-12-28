@@ -1,0 +1,297 @@
+﻿
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Dhifa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f3ff;
+            color: #302b45;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #7656c9, #a78bfa);
+            color: white;
+            padding: 22px 8%;
+            box-shadow: 0 3px 12px rgba(60, 40, 100, 0.15);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-menu a:hover {
+            color: #eee7ff;
+        }
+
+        .nav-menu form {
+            margin: 0;
+        }
+
+        .nav-menu button {
+            background: white;
+            color: #7656c9;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .nav-menu button:hover {
+            background: #eee7ff;
+        }
+
+        main {
+            max-width: 1050px;
+            width: 90%;
+            margin: 40px auto;
+            min-height: 65vh;
+        }
+
+        .container {
+            width: 100%;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #e9ddff, #ffffff);
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            border: 1px solid #e5dafa;
+        }
+
+        .welcome h1 {
+            color: #6545b5;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .post-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            border: 1px solid #ece7f7;
+            box-shadow: 0 5px 18px rgba(65, 45, 110, 0.06);
+        }
+
+        .post-card h2 {
+            color: #6545b5;
+            margin-bottom: 8px;
+        }
+
+        .post-meta {
+            color: #89839b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .post-text {
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #7656c9;
+            color: white !important;
+            padding: 9px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #6041ad;
+        }
+
+        .btn-light {
+            background: #eee7ff;
+            color: #6545b5 !important;
+        }
+
+        .btn-light:hover {
+            background: #dfd2ff;
+        }
+
+        .form-card, .detail-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(65, 45, 110, 0.06);
+        }
+
+        .form-card h1, .detail-card h1 {
+            color: #6545b5;
+            margin-bottom: 18px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0 16px;
+            border: 1px solid #dcd5ed;
+            border-radius: 9px;
+            font: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #8b6bd4;
+            box-shadow: 0 0 0 3px #eee7ff;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        .comment {
+            background: #f8f6ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid #a78bfa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #817b91;
+            background: white;
+            border-top: 1px solid #ece7f7;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .navbar {
+                align-items: flex-start;
+            }
+
+            .nav-menu {
+                gap: 12px;
+            }
+
+            .welcome, .post-card, .form-card, .detail-card {
+                padding: 20px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+    /* Tampilan artikel */
+.article-content {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #454052;
+    text-align: justify;
+    letter-spacing: 0.2px;
+    overflow-wrap: break-word;
+}
+
+.article-content p {
+    margin-bottom: 18px;
+}
+
+.article-title {
+    font-size: 30px;
+    line-height: 1.4;
+    color: #6545b5;
+    margin-bottom: 12px;
+}
+
+.article-meta {
+    font-size: 14px;
+    color: #89839b;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+    .article-content {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    .article-title {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Blog Dhifa</div>
+
+            <div class="nav-menu">
+                {% if user.is_authenticated %}
+                    <span>Halo, {{ user.username }}!</span>
+
+                    <a href="{% url 'post_new' %}">+ Postingan Baru</a>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Â© 2026 Blog Dhifa | Berbagi Informasi dan Pengetahuan</p>
+    </footer>
+</body>
+</html>
+
+
+

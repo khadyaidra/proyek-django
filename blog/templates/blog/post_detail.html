@@ -1,0 +1,56 @@
+﻿
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <div class="detail-card">
+
+        <h1 class="article-title">{{ post.title }}</h1>
+
+        <p class="article-meta">Penulis: {{ post.author }} | {{ post.published_date }}</p>
+
+        {% if user.is_authenticated %}
+            <a class="btn btn-light"
+               href="{% url 'post_edit' pk=post.pk %}">
+                Edit Postingan
+            </a>
+        {% endif %}
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee7ff;">
+
+        <div class="article-content">
+            {{ post.text|linebreaks }}
+        </div>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee7ff;">
+
+        <h2 style="color: #6545b5;">Komentar</h2>
+
+        <br>
+
+        <a class="btn"
+           href="{% url 'add_comment_to_post' pk=post.pk %}">
+            + Tambahkan Komentar
+        </a>
+
+        {% for comment in comments %}
+            <div class="comment">
+                <strong>{{ comment.author }}</strong>
+                <p>{{ comment.text|linebreaksbr }}</p>
+                <small class="post-meta">
+                    {{ comment.created_date }}
+                </small>
+            </div>
+        {% empty %}
+            <p style="margin-top: 18px;">
+                Belum ada komentar yang disetujui.
+            </p>
+        {% endfor %}
+
+        <br>
+        <a href="{% url 'post_list' %}" class="btn btn-light">
+            Kembali ke Beranda
+        </a>
+
+    </div>
+{% endblock %}
+
